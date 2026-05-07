@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>할일 목록</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1 class="app__title">할일 목록</h1>
+        <p class="app__subtitle">오늘 해야 할 일을 정리해보세요.</p>
+      </header>
+
+      <form id="todo-form" class="todo-form" autocomplete="off">
+        <label class="sr-only" for="todo-input">새 할 일</label>
+        <input
+          id="todo-input"
+          class="todo-form__input"
+          type="text"
+          placeholder="할 일을 입력하고 Enter를 누르세요"
+          maxlength="200"
+          required
+        />
+        <button type="submit" class="btn btn--primary">추가</button>
+      </form>
+
+      <section class="toolbar" aria-label="필터">
+        <div class="filters" role="tablist" aria-label="할 일 필터">
+          <button
+            type="button"
+            class="filter is-active"
+            role="tab"
+            aria-selected="true"
+            data-filter="all"
+          >
+            전체
+          </button>
+          <button
+            type="button"
+            class="filter"
+            role="tab"
+            aria-selected="false"
+            data-filter="active"
+          >
+            진행중
+          </button>
+          <button
+            type="button"
+            class="filter"
+            role="tab"
+            aria-selected="false"
+            data-filter="done"
+          >
+            완료
+          </button>
+        </div>
+        <p class="toolbar__count" id="remaining-count" aria-live="polite">
+          남은 할 일 0개
+        </p>
+      </section>
+
+      <ul id="todo-list" class="todo-list" aria-label="할 일 목록"></ul>
+
+      <p id="empty-state" class="empty-state" hidden>
+        할 일이 없습니다. 위에서 새 할 일을 추가해보세요.
+      </p>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
